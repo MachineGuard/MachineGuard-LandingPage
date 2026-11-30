@@ -291,9 +291,11 @@
       <div class="container">
         <h2 id="product-title" data-i18n="product.title">About-the-Product</h2>
         <div class="card about-product">
-          <div class="video-frame" id="product-video">
-            <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>
-            <p data-i18n="product.video">Product video coming soon</p>
+          <div class="video-frame" id="product-video" data-video="product">
+            <img src="assets/img/videos/about-the-product.png" alt="" loading="lazy">
+            <button class="video-play" type="button" disabled aria-label="Product video unavailable" data-i18n-aria="video.productUnavailable">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
           </div>
           <h3 class="heard-title" data-i18n="product.heard">What our interviews showed</h3>
           <div class="card-grid-2">
@@ -323,6 +325,15 @@
           <li class="card member"><img src="assets/img/team/jhoan.jpg" alt="Jhoan Darner Janampa Gutierrez" loading="lazy" width="360" height="360"><h3>Jhoan Janampa Gutierrez</h3><p class="role" data-i18n="team.role.jhoan"></p><ul class="skills" aria-label="Skills"><li>HTML/CSS/JS</li><li>GitFlow</li><li>DDD</li></ul></li>
           <li class="card member"><img src="assets/img/team/pedro.jpg" alt="Pedro Omar Lecca Villalobos" loading="lazy" width="360" height="360"><h3>Pedro Lecca Villalobos</h3><p class="role" data-i18n="team.role.pedro"></p><ul class="skills" aria-label="Skills"><li>Spring Boot</li><li>PostgreSQL</li><li>Docker</li></ul></li>
         </ul>
+        <div class="card team-video">
+          <h3 class="heard-title" data-i18n="team.videoTitle">About the Team</h3>
+          <div class="video-frame" id="team-video" data-video="team">
+            <img src="assets/img/videos/about-the-team.png" alt="" loading="lazy">
+            <button class="video-play" type="button" disabled aria-label="Team video unavailable" data-i18n-aria="video.teamUnavailable">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -343,6 +354,12 @@
         <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
         <a href="mailto:contacto@machineguard.pe" data-i18n="footer.contact">Contact</a>
       </nav>
+      <div class="social-links" role="group" aria-label="Social media" data-i18n-aria="footer.social">
+        <span class="social-icon" role="img" aria-label="LinkedIn unavailable" data-i18n-aria="social.linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v10M5 5v.01M10 19v-10h4v1.5c.7-1 1.7-1.5 3-1.5 2.2 0 3 1.5 3 4v6M14 19v-5.5"/></svg></span>
+        <span class="social-icon" role="img" aria-label="Facebook unavailable" data-i18n-aria="social.facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 20v-8h3l.5-3H14V7c0-.9.4-1.5 1.6-1.5H18V2.8c-.5-.1-1.4-.2-2.5-.2-2.7 0-4.5 1.6-4.5 4.5V9H8v3h3v8"/></svg></span>
+        <span class="social-icon" role="img" aria-label="Instagram unavailable" data-i18n-aria="social.instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></span>
+        <span class="social-icon" role="img" aria-label="YouTube unavailable" data-i18n-aria="social.youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></span>
+      </div>
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">|</span><button type="button" data-lang="es" aria-pressed="false">ES</button>
       </div>

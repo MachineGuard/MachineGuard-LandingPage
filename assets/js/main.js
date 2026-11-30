@@ -15,6 +15,7 @@
     document.documentElement.lang = lang === 'es' ? 'es-419' : 'en';
     document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) { el.setAttribute('title', t(el.dataset.i18nTitle)); });
     document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     document.title = lang === 'es'
       ? 'MachineGuard – Monitoreo de temperatura y humedad de bajo costo para almacenes'
@@ -30,6 +31,39 @@
     try { var s = localStorage.getItem('mg-lang'); if (s && DICT[s]) return s; } catch (e) { /* ignore */ }
     return /^es/i.test(navigator.language || '') ? 'es' : 'en';
   }
+
+  /* ---------- Video facades ---------- */
+  document.querySelectorAll('.video-frame[data-video]').forEach(function (frame) {
+    var key = frame.dataset.video;
+    var button = frame.querySelector('.video-play');
+    var videoUrl = CFG.videoUrls && CFG.videoUrls[key];
+    var embedUrl = CFG.videoEmbedUrls && CFG.videoEmbedUrls[key];
+    var titleKey = key === 'product' ? 'product.title' : 'team.videoTitle';
+    var playKey = key === 'product' ? 'video.productPlay' : 'team.videoPlay';
+    if (!button || !videoUrl || !embedUrl) return;
+    button.disabled = false;
+    button.dataset.i18nAria = playKey;
+    button.addEventListener('click', function () {
+      var player = document.createElement('iframe');
+      player.src = embedUrl;
+      player.title = t(titleKey);
+      player.dataset.i18nTitle = titleKey;
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      frame.replaceChildren(player);
+      frame.classList.add('is-playing');
+
+      var fallback = document.createElement('a');
+      fallback.href = videoUrl;
+      fallback.target = '_blank';
+      fallback.rel = 'noopener noreferrer';
+      fallback.className = 'team-video-fallback';
+      fallback.dataset.i18n = 'video.fallback';
+      fallback.textContent = t('video.fallback');
+      frame.appendChild(fallback);
+      player.focus();
+    }, { once: true });
+  });
 
   document.querySelectorAll('[data-lang]').forEach(function (b) {
     b.addEventListener('click', function () { applyLang(b.dataset.lang, true); });
